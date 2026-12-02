@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5eee2">
+    <meta
+      name="description"
+      content="Découvrez Le Chocó : un chocolat végétal onctueux aux délicates notes de noisette et de vanille."
+    >
+    <title>Le Chocó — le chocolat qui rassemble</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --cream: #f5eee2;
+        --paper: #fffaf1;
+        --ink: #321b16;
+        --muted: #76665d;
+        --cocoa: #51271e;
+        --dark: #281611;
+        --orange: #e88750;
+        --pink: #e5a89a;
+        --line: rgba(50, 27, 22, .16);
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+      }
+
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        color: inherit;
+        font: inherit;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 20;
+        top: .75rem;
+        left: .75rem;
+        padding: .8rem 1rem;
+        transform: translateY(-160%);
+        border-radius: 999px;
+        background: var(--paper);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .announcement {
+        padding: .62rem 1rem;
+        background: var(--dark);
+        color: #fff5e9;
+        text-align: center;
+        font-size: .68rem;
+        font-weight: 600;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+
+      .site-header {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        min-height: 82px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7.2%;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .wordmark {
+        font-family: var(--serif);
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: -.08em;
+        text-decoration: none;
+      }
+
+      .wordmark span {
+        color: var(--orange);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(1.25rem, 3.5vw, 3.5rem);
+      }
+
+      .nav-links a {
+        font-size: .78rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .nav-links a:hover,
+      .text-link:hover {
+        color: #a74d31;
+      }
+
+      .nav-cta {
+        padding: .82rem 1.2rem;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        transition: background .2s ease, color .2s ease;
+      }
+
+      .nav-cta:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .hero {
+        display: grid;
+        min-height: min(700px, calc(100svh - 118px));
+        grid-template-columns: 1.06fr .94fr;
+        align-items: center;
+        gap: 2rem;
+        padding: 5rem 10% 5.5rem 12%;
+        overflow: hidden;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        max-width: 580px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: .7rem;
+        margin: 0 0 1.4rem;
+        color: #99583f;
+        font-size: .69rem;
+        font-weight: 700;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 25px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2,
+      .manifesto-quote {
+        font-family: var(--serif);
+        font-weight: 400;
+      }
+
+      h1 {
+        max-width: 650px;
+        margin-bottom: 1.4rem;
+        font-size: clamp(4.2rem, 8.3vw, 8rem);
+        letter-spacing: -.085em;
+        line-height: .88;
+      }
+
+      h1 em {
+        color: #a9583b;
+        font-weight: 400;
+      }
+
+      .hero-copy > p:not(.eyebrow) {
+        max-width: 410px;
+        margin-bottom: 2rem;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.85;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        gap: .8rem;
+        padding: .85rem 1.35rem;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--paper);
+        font-size: .78rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform .2s ease, background .2s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        background: #593126;
+      }
+
+      .button svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: .7rem;
+        margin-top: 2rem;
+        color: var(--muted);
+        font-size: .71rem;
+      }
+
+      .hero-note svg {
+        width: 19px;
+        height: 19px;
+        flex: 0 0 auto;
+        color: #7e7950;
+      }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-height: 495px;
+        place-items: center;
+        isolation: isolate;
+      }
+
+      .hero-art::before {
+        position: absolute;
+        z-index: -2;
+        width: min(39vw, 450px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #e7ae89;
+        content: "";
+      }
+
+      .hero-art::after {
+        position: absolute;
+        z-index: -1;
+        right: 6%;
+        bottom: 8%;
+        width: 76%;
+        height: 17%;
+        transform: rotate(-9deg);
+        border-radius: 50%;
+        background: rgba(72, 39, 27, .14);
+        filter: blur(15px);
+        content: "";
+      }
+
+      .hero-product-image {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: min(100%, 450px);
+        aspect-ratio: 1.15;
+        transform: rotate(2deg);
+        border: 8px solid var(--paper);
+        border-radius: 4px;
+        box-shadow: 22px 28px 45px rgba(52, 28, 20, .22);
+        object-fit: cover;
+      }
+
+      .orbit {
+        position: absolute;
+        top: 9%;
+        left: 3%;
+        display: grid;
+        width: 92px;
+        height: 92px;
+        place-items: center;
+        border: 1px solid rgba(50, 27, 22, .35);
+        border-radius: 50%;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: .78rem;
+        line-height: 1.4;
+        text-align: center;
+        transform: rotate(-12deg);
+      }
+
+      .orbit::before {
+        position: absolute;
+        inset: 5px;
+        border: 1px dashed rgba(50, 27, 22, .3);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .floating-bean {
+        position: absolute;
+        z-index: 1;
+        width: 38px;
+        height: 57px;
+        border: 1px solid rgba(68, 34, 24, .28);
+        border-radius: 55% 45% 50% 50%;
+        background: linear-gradient(115deg, #a15a3a, #673421);
+        box-shadow: 7px 8px 18px rgba(65, 36, 27, .13);
+      }
+
+      .floating-bean::after {
+        position: absolute;
+        top: 6px;
+        bottom: 6px;
+        left: 50%;
+        width: 1px;
+        transform: rotate(8deg);
+        background: rgba(241, 201, 158, .58);
+        content: "";
+      }
+
+      .bean-one {
+        top: 15%;
+        right: 10%;
+        transform: rotate(33deg);
+      }
+
+      .bean-two {
+        bottom: 13%;
+        left: 5%;
+        transform: scale(.74) rotate(-33deg);
+      }
+
+      .scroll-cue {
+        position: absolute;
+        right: 6%;
+        bottom: 12%;
+        color: var(--muted);
+        font-size: .6rem;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        writing-mode: vertical-rl;
+      }
+
+      .ticker {
+        overflow: hidden;
+        padding: 1rem 0;
+        background: var(--orange);
+        color: var(--dark);
+      }
+
+      .ticker-track {
+        display: flex;
+        width: max-content;
+        align-items: center;
+        gap: 2rem;
+        animation: drift 32s linear infinite;
+      }
+
+      .ticker span {
+        font-family: var(--serif);
+        font-size: 1.08rem;
+        font-style: italic;
+        white-space: nowrap;
+      }
+
+      .ticker .star {
+        font-family: var(--sans);
+        font-size: .8rem;
+        font-style: normal;
+      }
+
+      @keyframes drift {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      .story {
+        display: grid;
+        grid-template-columns: .8fr 1.2fr;
+        align-items: start;
+        gap: 8%;
+        padding: 8.5rem 14% 9rem;
+        background: var(--paper);
+      }
+
+      .story-heading h2 {
+        max-width: 370px;
+        margin-bottom: 1.2rem;
+        font-size: clamp(2.8rem, 5.2vw, 5rem);
+        letter-spacing: -.07em;
+        line-height: .98;
+      }
+
+      .story-body {
+        padding-top: 1.2rem;
+      }
+
+      .story-body p {
+        max-width: 540px;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.95;
+      }
+
+      .story-body p:first-child {
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 1.45rem;
+        line-height: 1.55;
+      }
+
+      .campaign-photo {
+        display: grid;
+        place-items: center;
+        padding: 4rem 1.5rem;
+        background: var(--dark);
+      }
+
+      .campaign-photo img {
+        display: block;
+        width: min(100%, 420px);
+        height: auto;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: .55rem;
+        margin-top: .75rem;
+        font-size: .77rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .text-link span {
+        font-size: 1.1rem;
+        transition: transform .2s ease;
+      }
+
+      .text-link:hover span {
+        transform: translateX(4px);
+      }
+
+      .recipe {
+        padding: 7.5rem 12% 8rem;
+        background: var(--cream);
+      }
+
+      .section-top {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: 3.5rem;
+      }
+
+      .section-top h2 {
+        max-width: 520px;
+        margin-bottom: 0;
+        font-size: clamp(2.9rem, 5.7vw, 5.2rem);
+        letter-spacing: -.075em;
+        line-height: .96;
+      }
+
+      .section-top > p {
+        max-width: 260px;
+        margin-bottom: .35rem;
+        color: var(--muted);
+        font-size: .86rem;
+        line-height: 1.75;
+      }
+
+      .recipe-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--line);
+      }
+
+      .ingredient {
+        display: flex;
+        min-height: 103px;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        padding: 1.25rem .4rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .ingredient:not(:nth-child(3n)) {
+        margin-right: 1.5rem;
+      }
+
+      .ingredient:not(:nth-child(3n + 1)) {
+        padding-left: 1.5rem;
+        border-left: 1px solid var(--line);
+      }
+
+      .ingredient-name {
+        max-width: 190px;
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 1.04rem;
+        line-height: 1.35;
+      }
+
+      .ingredient-value {
+        flex: 0 0 auto;
+        color: #99583f;
+        font-size: .78rem;
+        font-weight: 700;
+        text-align: right;
+      }
+
+      .recipe-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 1.4rem;
+        color: var(--muted);
+        font-size: .72rem;
+      }
+
+      .recipe-footer strong {
+        color: var(--ink);
+        font-size: .85rem;
+      }
+
+      .manifesto {
+        position: relative;
+        display: grid;
+        min-height: 390px;
+        place-items: center;
+        padding: 5.5rem 12%;
+        overflow: hidden;
+        background: var(--dark);
+        color: #fbf0df;
+        text-align: center;
+      }
+
+      .manifesto::before,
+      .manifesto::after {
+        position: absolute;
+        width: 320px;
+        aspect-ratio: 1;
+        border: 1px solid rgba(246, 220, 187, .17);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .manifesto::before {
+        top: -215px;
+        left: -95px;
+      }
+
+      .manifesto::after {
+        right: -90px;
+        bottom: -245px;
+        width: 400px;
+      }
+
+      .manifesto-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+      }
+
+      .manifesto .eyebrow {
+        justify-content: center;
+        color: #e5a981;
+      }
+
+      .manifesto .eyebrow::after {
+        width: 25px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      .manifesto-quote {
+        margin-bottom: 1.5rem;
+        font-size: clamp(2.7rem, 5.6vw, 5rem);
+        letter-spacing: -.055em;
+        line-height: 1.05;
+      }
+
+      .manifesto-quote em {
+        color: #e5a981;
+      }
+
+      .manifesto-inner > p:last-child {
+        margin-bottom: 0;
+        color: #cfbcb0;
+        font-size: .83rem;
+        line-height: 1.75;
+      }
+
+      .promise {
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+        align-items: center;
+        gap: 9%;
+        padding: 7rem 14%;
+        background: #eddfcd;
+      }
+
+      .promise-card {
+        position: relative;
+        display: grid;
+        min-height: 260px;
+        place-items: center;
+        padding: 2rem;
+        border: 1px solid rgba(50, 27, 22, .18);
+        background:
+          radial-gradient(ellipse at 50% 100%, rgba(194, 139, 94, .17), transparent 54%),
+          #f5eee2;
+        text-align: center;
+      }
+
+      .promise-card img {
+        width: 132px;
+        height: 132px;
+        margin-bottom: .9rem;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .promise-card p {
+        max-width: 230px;
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 1.15rem;
+        line-height: 1.5;
+      }
+
+      .promise-copy h2 {
+        margin-bottom: 1rem;
+        font-size: clamp(2.5rem, 4.5vw, 4rem);
+        letter-spacing: -.07em;
+        line-height: .98;
+      }
+
+      .promise-copy > p:not(.eyebrow) {
+        max-width: 440px;
+        margin-bottom: 1.5rem;
+        color: var(--muted);
+        font-size: .9rem;
+        line-height: 1.9;
+      }
+
+      .promise-copy .text-link {
+        margin-top: 0;
+      }
+
+      .closing {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 4.5rem 12%;
+        background: var(--orange);
+      }
+
+      .closing h2 {
+        max-width: 570px;
+        margin-bottom: 0;
+        font-size: clamp(2.4rem, 4.6vw, 4.3rem);
+        letter-spacing: -.07em;
+        line-height: .98;
+      }
+
+      .closing .button {
+        flex: 0 0 auto;
+        border-color: var(--dark);
+        background: var(--dark);
+      }
+
+      .closing .button:hover {
+        background: #4a2b20;
+      }
+
+      .site-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 1.65rem 7.2%;
+        background: var(--dark);
+        color: #f8ead9;
+      }
+
+      .footer-mark {
+        font-family: var(--serif);
+        font-size: 1.22rem;
+        font-weight: 700;
+        letter-spacing: -.06em;
+      }
+
+      .footer-note {
+        margin: 0;
+        color: #cfbcb0;
+        font-size: .66rem;
+        text-align: right;
+      }
+
+      @media (min-width: 1450px) {
+        .hero,
+        .story,
+        .recipe,
+        .promise,
+        .closing {
+          padding-right: max(12%, calc((100% - 1120px) / 2));
+          padding-left: max(12%, calc((100% - 1120px) / 2));
+        }
+      }
+
+      @media (max-width: 850px) {
+        .site-header {
+          min-height: 72px;
+          padding-right: 6%;
+          padding-left: 6%;
+        }
+
+        .hero {
+          min-height: 590px;
+          padding: 4rem 7%;
+        }
+
+        .hero-art {
+          min-height: 420px;
+        }
+
+        .hero-art::before {
+          width: min(45vw, 370px);
+        }
+
+        .story {
+          padding-right: 9%;
+          padding-left: 9%;
+        }
+
+        .recipe {
+          padding-right: 8%;
+          padding-left: 8%;
+        }
+
+        .promise {
+          gap: 6%;
+          padding-right: 9%;
+          padding-left: 9%;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .announcement {
+          font-size: .57rem;
+          letter-spacing: .12em;
+        }
+
+        .site-header {
+          min-height: 67px;
+          padding: 0 6%;
+        }
+
+        .wordmark {
+          font-size: 1.58rem;
+        }
+
+        .nav-links {
+          gap: 1rem;
+        }
+
+        .nav-links a {
+          font-size: .69rem;
+        }
+
+        .nav-links a:nth-child(2) {
+          display: none;
+        }
+
+        .nav-cta {
+          padding: .68rem .9rem;
+        }
+
+        .hero {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          gap: .5rem;
+          padding: 4rem 8% 2.8rem;
+        }
+
+        h1 {
+          max-width: 460px;
+          font-size: clamp(4rem, 17vw, 6.4rem);
+        }
+
+        .hero-copy > p:not(.eyebrow) {
+          max-width: 440px;
+          font-size: .92rem;
+        }
+
+        .hero-art {
+          min-height: 380px;
+          margin-top: .4rem;
+        }
+
+        .hero-art::before {
+          width: min(73vw, 330px);
+        }
+
+        .orbit {
+          top: 4%;
+          left: 4%;
+          width: 75px;
+          height: 75px;
+          font-size: .68rem;
+        }
+
+        .bean-one {
+          right: 5%;
+        }
+
+        .bean-two {
+          bottom: 8%;
+          left: 3%;
+        }
+
+        .scroll-cue {
+          right: 2%;
+          bottom: 17%;
+        }
+
+        .ticker {
+          padding: .8rem 0;
+        }
+
+        .ticker span {
+          font-size: .96rem;
+        }
+
+        .story {
+          grid-template-columns: 1fr;
+          gap: .8rem;
+          padding: 5rem 8%;
+        }
+
+        .story-heading h2 {
+          max-width: 440px;
+          font-size: clamp(3rem, 12vw, 4.2rem);
+        }
+
+        .story-body {
+          padding-top: .3rem;
+        }
+
+        .story-body p:first-child {
+          font-size: 1.32rem;
+        }
+
+        .recipe {
+          padding: 5rem 8%;
+        }
+
+        .section-top {
+          display: block;
+          margin-bottom: 2rem;
+        }
+
+        .section-top h2 {
+          margin-bottom: 1rem;
+          font-size: clamp(3.1rem, 12vw, 4.25rem);
+        }
+
+        .section-top > p {
+          font-size: .8rem;
+        }
+
+        .recipe-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .ingredient {
+          min-height: 92px;
+          gap: .35rem;
+          padding: 1rem .25rem;
+        }
+
+        .ingredient:not(:nth-child(3n)) {
+          margin-right: 0;
+        }
+
+        .ingredient:not(:nth-child(3n + 1)) {
+          padding-left: 0;
+          border-left: 0;
+        }
+
+        .ingredient:nth-child(odd) {
+          margin-right: .9rem;
+        }
+
+        .ingredient:nth-child(even) {
+          padding-left: .9rem;
+          border-left: 1px solid var(--line);
+        }
+
+        .ingredient-name {
+          font-size: .94rem;
+        }
+
+        .ingredient-value {
+          font-size: .7rem;
+        }
+
+        .recipe-footer {
+          align-items: flex-start;
+          font-size: .67rem;
+        }
+
+        .manifesto {
+          min-height: 335px;
+          padding: 4rem 8%;
+        }
+
+        .manifesto-quote {
+          font-size: clamp(2.65rem, 10vw, 4rem);
+        }
+
+        .manifesto-inner > p:last-child {
+          font-size: .76rem;
+        }
+
+        .promise {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          padding: 5rem 8%;
+        }
+
+        .promise-card {
+          min-height: 220px;
+        }
+
+        .promise-copy h2 {
+          max-width: 420px;
+        }
+
+        .closing {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 3.7rem 8%;
+        }
+
+        .closing h2 {
+          font-size: clamp(2.8rem, 11vw, 4rem);
+        }
+
+        .site-footer {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 1.5rem 8%;
+        }
+
+        .footer-note {
+          text-align: left;
+          line-height: 1.6;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="announcement">Une parenthèse chocolatée, à partager sans modération</div>
+
+    <header class="site-header">
+      <a class="wordmark" href="#accueil" aria-label="Le Chocó, accueil">le choc<span>ó</span></a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#histoire">Notre histoire</a>
+        <a href="#recette">La recette</a>
+        <a class="nav-cta" href="#engagements">Nos engagements <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <section class="hero" id="accueil" aria-labelledby="titre-principal">
+        <div class="hero-copy">
+          <p class="eyebrow">Le plaisir, tout simplement</p>
+          <h1 id="titre-principal">Le chocolat<br>qui <em>rassemble.</em></h1>
+          <p>Un chocolat végétal délicieusement onctueux, où le cacao rencontre la noisette et une touche de vanille. Pour les petits creux, les grandes tablées et tout ce qu’il y a entre les deux.</p>
+          <a class="button" href="#recette">
+            Rencontrer Le Chocó
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <div class="hero-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21s8-4 8-11V5l-8-3-8 3v5c0 7 8 11 8 11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Recette végétale · 150 g de bonheur</span>
+          </div>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Illustration d'une tablette de chocolat Le Chocó">
+          <div class="orbit">juste<br>ce qu’il<br>faut</div>
+          <span class="floating-bean bean-one" aria-hidden="true"></span>
+          <span class="floating-bean bean-two" aria-hidden="true"></span>
+          <img
+            class="hero-product-image"
+            src="foto/IMG_8275.jpeg"
+            alt="Tavoletta di cioccolato Le Chocó con cacao e foglie"
+          >
+          <span class="scroll-cue">Une bouchée suffit ↓</span>
+        </div>
+      </section>
+
+      <div class="ticker" aria-label="Cacao, douceur et partage">
+        <div class="ticker-track" aria-hidden="true">
+          <span>Cacao généreux</span><span class="star">✳</span>
+          <span>Douceur végétale</span><span class="star">✳</span>
+          <span>Une noisette de bonheur</span><span class="star">✳</span>
+          <span>À partager, ou pas</span><span class="star">✳</span>
+          <span>Cacao généreux</span><span class="star">✳</span>
+          <span>Douceur végétale</span><span class="star">✳</span>
+          <span>Une noisette de bonheur</span><span class="star">✳</span>
+          <span>À partager, ou pas</span><span class="star">✳</span>
+        </div>
+      </div>
+
+      <section class="story" id="histoire" aria-labelledby="titre-histoire">
+        <div class="story-heading">
+          <p class="eyebrow">Un petit goût de reviens-y</p>
+          <h2 id="titre-histoire">Bonjour, belle bouchée.</h2>
+        </div>
+        <div class="story-body">
+          <p>Laissez-vous séduire par Le Chocó : un chocolat végétal irrésistiblement onctueux, sublimé par de délicates notes de noisette et de vanille.</p>
+          <p>Le cacao donne le ton, la noisette l’enveloppe, et la vanille vient tout doucement signer la rencontre. Un équilibre entre douceur et caractère, imaginé pour transformer une simple pause en vrai moment de gourmandise.</p>
+          <a class="text-link" href="#recette">Et dans la tablette ? <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="campaign-photo" aria-label="Affiche de la tablette Le Chocó">
+        <img
+          src="foto/Gemini_Generated_Image_uzhwjjuzhwjjuzhw.jpg"
+          alt="Affiche Le Chocó avec la tablette au chocolat, des noisettes et des gousses de vanille"
+          loading="lazy"
+          decoding="async"
+        >
+      </section>
+
+      <section class="recipe" id="recette" aria-labelledby="titre-recette">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow">La recette du bonheur</p>
+            <h2 id="titre-recette">De bonnes choses.<br>Bien dosées.</h2>
+          </div>
+          <p>Neuf ingrédients, une tablette de 150 g, et juste ce qu’il faut de douceur pour faire fondre les journées.</p>
+        </div>
+        <div class="recipe-grid" role="list" aria-label="Composition d'une tablette de 150 grammes">
+          <div class="ingredient" role="listitem"><p class="ingredient-name">Masse de cacao</p><span class="ingredient-value">35 % · 52,5 g</span></div>
+          <div class="ingredient" role="listitem"><p class="ingredient-name">Beurre de cacao</p><span class="ingredient-value">15 % · 22,5 g</span></div>
+          <div class="ingredient" role="listitem"><p class="ingredient-name">Sucre de canne très fin</p><span class="ingredient-value">25 % · 37,5 g</span></div>
+          <div class="ingredient" role="listitem"><p class="ingredient-name">Lait d’avoine en poudre</p><span class="ingredient-value">14 % · 21 g</span></div>
+          <div class="ingredient" role="listitem"><p class="ingredient-name">Pâte pure de noisettes</p><span class="ingredient-value">8 % · 12 g</span></div>
+          <div class="ingredient" role="listitem"><p class="ingredient-name">Purée d’amandes</p><span class="ingredient-value">2 % · 3 g</span></div>
+          <div class="ingredient" role="listitem"><p class="ingredient-name">Lécithine de tournesol</p><span class="ingredient-value">0,50 % · 0,75 g</span></div>
+          <div class="ingredient" role="listitem"><p class="ingredient-name">Vanille naturelle</p><span class="ingredient-value">0,30 % · 0,45 g</span></div>
+          <div class="ingredient" role="listitem"><p class="ingredient-name">Sel marin fin</p><span class="ingredient-value">0,20 % · 0,3 g</span></div>
+        </div>
+        <div class="recipe-footer">
+          <span>Les pourcentages et quantités sont indiqués pour une tablette.</span>
+          <strong>Poids total · 150 g</strong>
+        </div>
+      </section>
+
+      <section class="manifesto" aria-label="Notre envie">
+        <div class="manifesto-inner">
+          <p class="eyebrow">Notre envie</p>
+          <p class="manifesto-quote">Un chocolat simple, généreux et ouvert à <em>tout le monde.</em></p>
+          <p>Parce que les plus beaux moments se savourent ensemble — et qu’une bonne tablette n’a pas besoin d’une occasion.</p>
+        </div>
+      </section>
+
+      <section class="promise" id="engagements" aria-labelledby="titre-engagements">
+        <div class="promise-card">
+          <img
+            src="IMG_8274.jpeg"
+            alt="Logo Le Chocó, chocolat végétal"
+            loading="lazy"
+            decoding="async"
+          >
+          <p>Un emballage sans aluminium, pensé pour être recyclable.</p>
+        </div>
+        <div class="promise-copy">
+          <p class="eyebrow">Un geste en plus</p>
+          <h2 id="titre-engagements">Le plaisir, avec un peu plus de légèreté.</h2>
+          <p>La tablette Le Chocó s’habille d’un emballage sans aluminium, conçu pour être recyclable. Un choix plus simple pour savourer l’instant et penser aussi à ce qui vient après.</p>
+          <a class="text-link" href="#fin">À partager sans chichi <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="closing" id="fin" aria-labelledby="titre-fin">
+        <h2 id="titre-fin">Une bouchée, et la journée est plus douce.</h2>
+        <a class="button" href="#accueil">
+          Retourner à ma tablette
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-mark" href="#accueil" aria-label="Le Chocó, accueil">le chocó</a>
+      <p class="footer-note">Un chocolat végétal, gourmand et facile à aimer.<br>Emballage recyclable selon les consignes de tri locales.</p>
+    </footer>
+  </body>
+</html>
